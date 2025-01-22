@@ -139,7 +139,7 @@ $ meshtastic --port /dev/ttyUSB0 --ch-add kiezbox
 # meshtastic --port /dev/ttyUSB0 --ch-set psk 0xPSK_FROM_BEFORE_BUT_IN_HEX_WHY? --ch-index 1
 ```
 
-dev_type is defined [here](https://github.com/technologiestiftung/kiezbox-meshtastic-protobufs/blob/kiezbox-v2.5.0/meshtastic/kiezbox_control.proto). `0` is the default for the kiezbox core management module.
+dev_type is defined [here](https://github.com/technologiestiftung/kiezbox-meshtastic-protobufs/blob/ec3cca0d64efe201cd69a1fe1dec3e3a05e70647/meshtastic/kiezbox_control.proto#L35). `0` is the default for the kiezbox core management module.
 
 ```
 # Setting the device type and the IDs
