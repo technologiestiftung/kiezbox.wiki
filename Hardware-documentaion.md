@@ -2,8 +2,7 @@
 
 ## KiezboxCore Hardware description
 
-Different sensors for monitoring and data acquisition
-Various sensors are connected to the Heltec Wireless Stick Lite v.3 to monitor the Kiezbox Core on the one hand and to collect useful data on the other.
+Different sensors for monitoring and data acquisition are connected to the Heltec Wireless Stick Lite V.3 to monitor the Kiezbox Core on the one hand and to collect useful data on the other.
 The KiezboxCore contains:
 
 - A victron smartsolar mppt 75/15
