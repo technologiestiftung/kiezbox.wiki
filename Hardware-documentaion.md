@@ -99,5 +99,15 @@ MEMS stands for Micro Electro Mechanical System. These are mechanical systems wi
 
 We want to use this microphone to measure environmental noise.
 
+### Prototype sensor module
+First pictures of the sensor module
+The sensor module consists of three levels.
+The sensors are on the lowest level for the simple reason that the holes from the housing are at the bottom.
+![image](https://github.com/user-attachments/assets/642f693b-e403-4575-b638-aaf7b4f8c985)
 
-https://files.slack.com/files-pri/T0479C72B-F08A3TBJ55H/whatsapp_image_2025-01-24_at_09.26.17__2_.jpeg?is_viewed=1
+The battery is located on the second floor.
+![image](https://github.com/user-attachments/assets/d5ba67bd-052e-4df6-afc8-0a9d3f49d316)
+
+And on the first floor is the microcontroller.
+![image](https://github.com/user-attachments/assets/d0a875d9-f404-460b-a7cc-b0ce37bffb52)
+
