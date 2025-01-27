@@ -58,7 +58,7 @@ As the BananaPi is only in operation in the event of a crisis, it can be control
 
 ## Kiezbox Sensormodul Hardware description
 
-Different sensors for data acquisition are connected to the Heltec Wireless Stick Lite V.3 to collect data.
+During the presentation of the Kiezbox Core, visitors were asked which data is important to them personally. It turned out that health came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
 
 The Kiezbox Sensormodul contains:
 
@@ -73,30 +73,27 @@ The Kiezbox Sensormodul contains:
 You can find out how the sensors are connected to the ESP32 and whether resistors or similar additional equipment may be required at [here](https://github.com/technologiestiftung/kiezbox2-PCB)
 
 #### Solar Power Management Modul 
-The AM2302 is used here to monitor the temperature and humidity in the Kiezbox Core.
+This solar power management module is designed for 6V~24V solar modules. It can charge a 3.7V Li battery via the solar panel or USB port and provides a regulated output of 5V/1A. The module has an MPPT (Maximum Power Point Tracking) function and multiple protection circuits so that it can operate with high efficiency, stability, and safety. It is suitable for solar-powered, low-power IoT, and other environmental protection projects.
 
-The following Arduino libraries are required:
-- DHT sensor library
-- Adafruit Unified Sensor Lib
+On the backside is a switch, where u have to choose what Solarpanel u are using.
 
 #### BME680
-The DS19820 has the task of measuring the outside temperature
+The Bosch BME680 can measure humidity, air pressure, temperature, and air quality. It has a digital I2C/TWI and SPI interface. We use I2C.
 
 The following Arduino libraries are required:
-- OneWire
-- DallasTemperature
+- Adafruit BME680 Library
 
 ####  SDS011
-The DS19820 has the task of measuring the outside temperature
+The SDS011 particulate matter sensor can measure PM2.5 and PM10. PM2.5 particles are smaller than 2.5 micrometers and PM10 particles are smaller than 10 micrometers. As far as health is concerned, PM2.5 is more interesting as it can penetrate deeper into the body. About the sensor, it should also be mentioned that at high humidity the measured values are no longer as accurate. Nevertheless, the sensor can be used to show trends. 
 
 The following Arduino libraries are required:
-- OneWire
-- DallasTemperature
+- lewapek - Nova Fitness Sds dust sensors library
 
 #### RTC DS3231
 see above Kiezbox Core
 
 #### Mems microphone
-The DS19820 has the task of measuring the outside temperature
+MEMS stands for Micro Electro Mechanical System. These are mechanical systems with components whose dimensions are as small as 1 micrometer.  The basic construction of a MEMS microphone on a circuit board consists of a pressure sensor that acts as an electrostatic transducer.
 
+We want to use this microphone to measure environmental noise.
 
