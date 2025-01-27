@@ -58,7 +58,7 @@ As the BananaPi is only in operation in the event of a crisis, it can be control
 
 ## Kiezbox Sensormodul Hardware description
 
-During the presentation of the Kiezbox Core, visitors were asked which data is important to them personally. It turned out that health came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
+During the presentation of the Kiezbox Core, visitors were asked which data is important to them personally. It turned out that health dates came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
 
 The Kiezbox Sensormodul contains:
 
