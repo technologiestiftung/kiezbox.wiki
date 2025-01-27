@@ -69,8 +69,7 @@ The Kiezbox Sensormodul contains:
 - Board with a socket for the microcontroller and as interfaces with sensors (BME680, SDS011, RTC DS3231, Mems microphone IM72D128V01)
 
 
-### Sensors
-You can find out how the sensors are connected to the ESP32 and whether resistors or similar additional equipment may be required at [here](https://github.com/technologiestiftung/kiezbox2-PCB)
+### PCB
 
 #### Solar Power Management Modul 
 This solar power management module is designed for 6V~24V solar modules. It can charge a 3.7V Li battery via the solar panel or USB port and provides a regulated output of 5V/1A. The module has an MPPT (Maximum Power Point Tracking) function and multiple protection circuits so that it can operate with high efficiency, stability, and safety. It is suitable for solar-powered, low-power IoT, and other environmental protection projects.
