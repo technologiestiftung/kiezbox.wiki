@@ -70,8 +70,7 @@ The Kiezbox Sensormodul contains:
 
 
 ### PCB
-Hier kann man die Verbindungen der einzelnen Komponenten zum Mikrocontroller erkennen. 
-
+Here you can see the connections of the individual components to the microcontroller. 
 ![image](https://github.com/user-attachments/assets/c4fb3f92-c9d7-44ab-97a9-04c314ca762b)
 
 #### Solar Power Management Modul 
