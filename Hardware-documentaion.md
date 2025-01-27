@@ -70,8 +70,7 @@ The Kiezbox Sensormodul contains:
 
 
 ### PCB
-[PCB_Sensormodul.pdf](https://github.com/user-attachments/files/18559322/PCB_Sensormodul.pdf)
-
+![image](https://github.com/user-attachments/assets/c4fb3f92-c9d7-44ab-97a9-04c314ca762b)
 
 #### Solar Power Management Modul 
 This solar power management module is designed for 6V~24V solar modules. It can charge a 3.7V Li battery via the solar panel or USB port and provides a regulated output of 5V/1A. The module has an MPPT (Maximum Power Point Tracking) function and multiple protection circuits so that it can operate with high efficiency, stability, and safety. It is suitable for solar-powered, low-power IoT, and other environmental protection projects.
