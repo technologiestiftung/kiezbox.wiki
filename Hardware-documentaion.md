@@ -99,3 +99,5 @@ MEMS stands for Micro Electro Mechanical System. These are mechanical systems wi
 
 We want to use this microphone to measure environmental noise.
 
+
+https://files.slack.com/files-pri/T0479C72B-F08A3TBJ55H/whatsapp_image_2025-01-24_at_09.26.17__2_.jpeg?is_viewed=1
