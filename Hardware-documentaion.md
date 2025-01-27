@@ -3,6 +3,7 @@
 ## KiezboxCore Hardware description
 
 Different sensors for monitoring and data acquisition are connected to the Heltec Wireless Stick Lite V.3 to monitor the Kiezbox Core on the one hand and to collect useful data on the other.
+
 The KiezboxCore contains:
 
 - A victron smartsolar mppt 75/15
@@ -23,23 +24,21 @@ You can find out how the sensors are connected to the ESP32 and whether resistor
 The AM2302 is used here to monitor the temperature and humidity in the Kiezbox Core.
 
 The following Arduino libraries are required:
+- DHT sensor library
+- Adafruit Unified Sensor Lib
 
-DHT sensor library
-Adafruit Unified Sensor Lib
-DS18B20
+#### DS18B20
 The DS19820 has the task of measuring the outside temperature
 
 The following Arduino libraries are required:
-
-OneWire
-DallasTemperature
+- OneWire
+- DallasTemperature
 
 #### Victron MPPT 75/15
 The Victron charge controller is responsible for ensuring that the solar panel's power matches the battery. In addition, various parameters such as battery voltage, consumption of the connected loads, etc. are transmitted via the serial interface
 
 The following Arduino libraries are required:
-
-HardwareSerial
+- HardwareSerial
 
 #### RTC DS3231
 The real-time clock is useful to provide the local data with a time. It is cheap and you can use it with a battery so that even if the ESP32 has lost power, the time is not lost.
@@ -47,10 +46,10 @@ The real-time clock is useful to provide the local data with a time. It is cheap
 Just so you know, the RTC used here is intended for use with an LIR2032 battery. If you want to use a CR2032 battery, as in our case, then a resistor must be removed. This is the resistor next to the diode above the SCL pin. The SCL pin, where there are only the following four pins, SCL, SDA, VCC, and GND. These are intended for connecting further components.
 
 The following Arduino libraries are required:
+-RTClib
+- Adafruit BusIO
 
-RTClib
-Adafruit BusIO
-Other functions:
+### Other functions:
 
 #### Bananapi_switch
 As the BananaPi is only in operation in the event of a crisis, it can be controlled on and off by the ESP32 via a MOSFET. This is done very simply with a GPIO on and off.
