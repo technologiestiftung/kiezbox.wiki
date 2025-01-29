@@ -15,7 +15,7 @@ The KiezboxCore contains:
 ## Monitoring
 As the Kiezbox Core is located outdoors, it is important to monitor the temperature and relative humidity inside the Kiezbox Core. This is realized with the AM3202 / DHT22 sensor. The outdoor temperature is also monitored with the DS18B20. As the Kiezbox Core is intended to work autonomously, it is also important to know the battery status. For this purpose, the Victron MPPT 75/15 is used to monitor the power of the solar module, the battery status, etc., and read out via the serial interface.
 
-## Sensors
+## Wiring
 You can find out how the sensors are connected to the ESP32 and whether resistors or similar additional equipment may be required at [here](https://github.com/technologiestiftung/kiezbox2-PCB)
 
 ### AM2302 / DHT22
