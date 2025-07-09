@@ -17,6 +17,7 @@ As the Kiezbox Core is located outdoors, it is important to monitor the temperat
 
 ## Wiring
 You can find out how the sensors are connected to the ESP32 and whether resistors or similar additional equipment may be required at [here](https://github.com/technologiestiftung/kiezbox2-PCB)
+![image](https://github.com/user-attachments/assets/edadf8a6-2db3-4f38-bac6-303b6fd0a742)
 
 ### AM2302 / DHT22
 The AM2302 is used here to monitor the temperature and humidity in the Kiezbox Core.
