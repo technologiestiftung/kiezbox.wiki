@@ -50,7 +50,7 @@ The following Arduino libraries are required:
 ## Other functions:
 
 ### Bananapi_switch
-As the BananaPi is only in operation in the event of a crisis, it can be controlled on and off by the ESP32 via a MOSFET. This is done very simply with a GPIO on and off.
+Since the BananaPi is only in operation in the event of a crisis, it can be switched on and off by the ESP32 with GPIOs, and a CMOS NAND SR latch is also installed, which remembers the switching state.
 
 
 # Kiezbox Sensormodul Hardware description
