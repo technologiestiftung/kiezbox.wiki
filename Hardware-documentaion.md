@@ -100,8 +100,8 @@ The Kiezbox Sensormodul contains:
 - A 10 W, 12 V monocrystalline solar module
 - A Heltec Wireless Stick Lite V.3
 - Board with a socket for the microcontroller and as interfaces with sensors (BME680, SDS011, RTC DS3231, Mems microphone IM72D128V01)
-- Solarpanel Halterung
-- Sensormodulhalterung
+- Solar panel holder
+- Sensor module holder
 
 
 ## Wiring
