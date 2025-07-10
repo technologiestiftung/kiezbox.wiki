@@ -1,8 +1,8 @@
 # KiezboxCore Hardware description
 
-Different sensors for monitoring and data acquisition are connected to the Heltec Wireless Stick Lite V.3 to monitor the Kiezbox Core on the one hand and to collect useful data on the other.
+Different sensors for monitoring and data acquisition are connected to the Heltec Wireless Stick Lite V.3 to monitor the Kiezbox Core on the one hand and to collect useful data on the other.As the Kiezbox Core is located outdoors, it is important to monitor the temperature and relative humidity inside the Kiezbox Core. This is realized with the AM3202 / DHT22 sensor. The outdoor temperature is also monitored with the DS18B20. As the Kiezbox Core is intended to work autonomously, it is also important to know the battery status. For this purpose, the Victron MPPT 75/15 is used to monitor the power of the solar module, the battery status, etc., and read out via the serial interface. We use two mesh networks, in the event of a crisis we mainly use a wireless local network, for monitoring we use a low-power wireless network protocol.
 
-The KiezboxCore contains:
+The KiezboxCore contains among others:
 
 - A victron smartsolar mppt 75/15
 - One LifeP04 12V, 100Ah battery
@@ -10,14 +10,19 @@ The KiezboxCore contains:
 - A Banana Pi BPI-R3 router
 - A Heltec Wireless Stick Lite V.3
 - Board with socket for the microcontroller and as interfaces with sensors (DHT22, DS18B20, RTC DS3231, Victron)
-
-
-## Monitoring
-As the Kiezbox Core is located outdoors, it is important to monitor the temperature and relative humidity inside the Kiezbox Core. This is realized with the AM3202 / DHT22 sensor. The outdoor temperature is also monitored with the DS18B20. As the Kiezbox Core is intended to work autonomously, it is also important to know the battery status. For this purpose, the Victron MPPT 75/15 is used to monitor the power of the solar module, the battery status, etc., and read out via the serial interface.
+- Monocrystalline solar panel 130 W
+- Plate stand for antennas + plates for weighting
+- Solar mounting
+- Pole mount
+- Electrical cabinet
 
 ## Wiring
-You can find out how the sensors are connected to the ESP32 and whether resistors or similar additional equipment may be required at [here](https://github.com/technologiestiftung/kiezbox2-PCB)
-![image](https://github.com/user-attachments/assets/edadf8a6-2db3-4f38-bac6-303b6fd0a742)
+You can find out how the sensors are connected to the Heltec and whether resistors or similar additional equipment may be required at [here](https://github.com/technologiestiftung/kiezbox2-PCB)
+
+## Electronic Components Circuit
+
+### Level shifter
+This level shifter is necessary to reduce the data read from the Victron charge controller, which is sent at 5V, to 3.3V so that the microcontroller can read it without damage.
 
 ### AM2302 / DHT22
 The AM2302 is used here to monitor the temperature and humidity in the Kiezbox Core.
@@ -33,12 +38,6 @@ The following Arduino libraries are required:
 - OneWire
 - DallasTemperature
 
-### Victron MPPT 75/15
-The Victron charge controller is responsible for ensuring that the solar panel's power matches the battery. In addition, various parameters such as battery voltage, consumption of the connected loads, etc. are transmitted via the serial interface
-
-The following Arduino libraries are required:
-- HardwareSerial
-
 ### RTC DS3231
 The real-time clock is useful to provide the local data with a time. It is cheap and you can use it with a battery so that even if the ESP32 has lost power, the time is not lost.
 
@@ -48,10 +47,31 @@ The following Arduino libraries are required:
 - RTClib
 - Adafruit BusIO
 
-## Other functions:
+### Victron MPPT 75/15
+The Victron charge controller is responsible for ensuring that the solar panel's power matches the battery. In addition, various parameters such as battery voltage, consumption of the connected loads, etc. are transmitted via the serial interface
+
+The following Arduino libraries are required:
+- HardwareSerial
 
 ### Bananapi_switch
-Since the BananaPi is only in operation in the event of a crisis, it can be switched on and off by the ESP32 with GPIOs, and a CMOS NAND SR latch is also installed, which remembers the switching state.
+
+Since the BananaPi is only in operation in the event of a crisis, it can be switched on and off by the Heltec with GPIOs, and a CMOS NAND SR latch is also installed, which remembers the switching state.
+
+### Banana Pi Router 3, 4x 2GHz, 2GB, 5x 1 Gbit
+The Banana Pi is used as the WLAN router and the open source programme OpenWrt is installed as the software; the instructions can be found at:[here](https://github.com/technologiestiftung/kiezbox)
+
+### Wlan Antennas
+An antenna with the 5 GHz frequency band is used for dialling into the Kiezbox. This antenna is aligned so that people down on the street can log in, for example, and directional radio antennas with the 2.4 GHz frequency band are used to maintain the connections to the other Kiezboxes.
+
+### Heltec Wireless Stick Lite V.3
+The Heltec microcontroller takes over the monitoring and management for switching to crisis mode.  The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found here.
+[here](https://github.com/technologiestiftung/kiezbox)
+
+
+
+## Assembly components
+
+
 
 
 # Kiezbox Sensormodul Hardware description
