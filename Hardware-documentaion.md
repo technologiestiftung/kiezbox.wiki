@@ -17,7 +17,7 @@ The KiezboxCore contains among others:
 - Electrical cabinet
 
 ## Wiring
-[Here](https://github.com/technologiestiftung/kiezbox2-PCB) you can see the connections of the individual components to the microcontroller. 
+Here you can see the connections of the individual components to the microcontroller. 
 ![image](https://github.com/user-attachments/assets/3c50ad48-6b3a-4e50-9832-76be75e3e046)
 
 ## Electronic Components Circuit
