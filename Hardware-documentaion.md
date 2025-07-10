@@ -81,6 +81,12 @@ This still needs to be prepared, it requires holes for the coaxial pigtail RG-17
 In addition, two further holes are required, one for the sensor DS18B20 and one for the solar cable.
 ![image](https://github.com/user-attachments/assets/66baa14c-9d33-41d6-ba4a-2337fcdf1e96)
 
+### Installation Mounting
+To ensure that the Kiezbox Core can be set up without major changes to the surroundings, it was decided to use a pole mount that is weighted down with concrete slabs, here we use DUR-line Herkules 4-Plattenständer Feuerverzinkt. This means that the Kiezbox can be set up anywhere that is flat without any problems, drilling or similar.
+
+The Spelsberg GEOS MSS-50 mast clamp set is used to fasten the switch cabinet to the mast, and a roof protection mat is used to protect the roof, which is placed under the switch panel support, we use DUR-line DM XL - 105x105cm - Dachschutzmatte.
+
+If you want to install several antennas, you can use a mast extension, here A.S.Sat 38250 hot-dip galvanised steel mast extension (50 cm, 38 mm) is used
 
 
 # Kiezbox Sensormodul Hardware description
