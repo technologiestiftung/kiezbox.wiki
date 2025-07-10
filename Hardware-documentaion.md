@@ -72,6 +72,7 @@ The Heltec microcontroller takes over the monitoring and management for switchin
 
 ## Assembly components
 
+![image](https://github.com/user-attachments/assets/c38f9c67-7fe4-4329-ab5c-e62da04f8fd7)
 
 
 
