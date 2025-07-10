@@ -68,8 +68,6 @@ An antenna with the 5 GHz frequency band is used for dialling into the Kiezbox. 
 The Heltec microcontroller takes over the monitoring and management for switching to crisis mode.  The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found here.
 [here](https://github.com/technologiestiftung/kiezbox)
 
-
-
 ## Assembly components
 
 ### Electrical cabinet
@@ -108,6 +106,8 @@ The Kiezbox Sensormodul contains:
 Here you can see the connections of the individual components to the microcontroller. 
 ![image](https://github.com/user-attachments/assets/c4fb3f92-c9d7-44ab-97a9-04c314ca762b)
 
+## Electronic Components Circuit
+
 ### Solar Power Management Modul 
 This solar power management module is designed for 6V~24V solar modules. It can charge a 3.7V Li battery via the solar panel or USB port and provides a regulated output of 5V/1A. The module has an MPPT (Maximum Power Point Tracking) function and multiple protection circuits so that it can operate with high efficiency, stability, and safety. It is suitable for solar-powered, low-power IoT, and other environmental protection projects.
 
@@ -128,10 +128,16 @@ The following Arduino libraries are required:
 ### RTC DS3231
 see above Kiezbox Core
 
-### Mems microphone (In the planning)
+### Mems microphone (Not yet realised)
 MEMS stands for Micro Electro Mechanical System. These are mechanical systems with components whose dimensions are as small as 1 micrometer.  The basic construction of a MEMS microphone on a circuit board consists of a pressure sensor that acts as an electrostatic transducer.
 
 We want to use this microphone to measure environmental noise.
+
+### Heltec Wireless Stick Lite V.3
+see above Kiezbox Core
+
+## Assembly components
+### Electrical cabinet 
 
 ## Prototype sensor module
 First pictures of the sensor module
