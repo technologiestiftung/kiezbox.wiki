@@ -68,6 +68,9 @@ An antenna with the 5 GHz frequency band is used for dialling into the Kiezbox. 
 The Heltec microcontroller takes over the monitoring and management for switching to crisis mode.  The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found 
 [here](https://github.com/technologiestiftung/kiezbox).
 
+### Battery
+The 100 Ah LiFePO4 battery is used to bridge the time when there is no sunshine, and the large battery is also used to ensure that the Kiezbox is operational for four days at a time in the event of a crisis, regardless of the weather at the time.
+
 ## Assembly components
 
 ### Electrical cabinet
