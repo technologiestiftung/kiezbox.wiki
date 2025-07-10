@@ -138,6 +138,14 @@ see above Kiezbox Core
 
 ## Assembly components
 ### Electrical cabinet 
+All the components are housed in a small, water-protected cable junction box, which is used here: 
+OBO Bettermann BETTERMANN T 160 cable junction box, IP66, 190 x 150 x 77 mm, light grey.
+Hensel DK MB 1 mast mounting DK MB 1 is mounted on this for attachment to masts.
+
+### Solarpanel
+We use a monocrystalline 12 V solar panel with 10 W to supply power, charge the battery and the sensor module.
+
+To mount the solar panel, a wall-mast mounting set for 5-10 W modules is used here. For larger pole circumferences, a universal vertical pole mount for surveillance cameras, 3-loop stainless steel corner mount is also used.
 
 ## Prototype sensor module
 First pictures of the sensor module
