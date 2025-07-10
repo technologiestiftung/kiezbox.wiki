@@ -72,7 +72,14 @@ The Heltec microcontroller takes over the monitoring and management for switchin
 
 ## Assembly components
 
+### Control cabinet
+To ensure that the components are safely protected from the environment, they are used in a control cabinet measuring 500x700x245 mm.
+
+This still needs to be prepared, it requires holes for the coaxial pigtail RG-178, 25cm, U.FL plug to N socket for the different antennas, LoRa and WLAN, as required. 
 ![image](https://github.com/user-attachments/assets/c38f9c67-7fe4-4329-ab5c-e62da04f8fd7)
+
+In addition, two further holes are required, one for the sensor DS18B20 and one for the solar cable.
+![image](https://github.com/user-attachments/assets/66baa14c-9d33-41d6-ba4a-2337fcdf1e96)
 
 
 
