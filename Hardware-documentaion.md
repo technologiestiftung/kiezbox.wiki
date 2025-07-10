@@ -128,7 +128,7 @@ The following Arduino libraries are required:
 ### RTC DS3231
 see above Kiezbox Core
 
-### Mems microphone
+### Mems microphone (In the planning)
 MEMS stands for Micro Electro Mechanical System. These are mechanical systems with components whose dimensions are as small as 1 micrometer.  The basic construction of a MEMS microphone on a circuit board consists of a pressure sensor that acts as an electrostatic transducer.
 
 We want to use this microphone to measure environmental noise.
