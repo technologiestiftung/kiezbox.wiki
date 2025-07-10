@@ -59,13 +59,13 @@ The following Arduino libraries are required:
 Since the BananaPi is only in operation in the event of a crisis, it can be switched on and off by the Heltec with GPIOs, and a CMOS NAND SR latch is also installed, which remembers the switching state.
 
 ### Banana Pi Router 3, 4x 2GHz, 2GB, 5x 1 Gbit
-The Banana Pi is used as the WLAN router and the open source programme OpenWrt is installed as the software; the instructions can be found at:[here](https://github.com/technologiestiftung/kiezbox)
+The Banana Pi is used as the WLAN router and the open source programme OpenWrt is installed as the software; the instructions can be found at: [here](https://github.com/technologiestiftung/kiezbox)
 
 ### Wlan Antennas
 An antenna with the 5 GHz frequency band is used for dialling into the Kiezbox. This antenna is aligned so that people down on the street can log in, for example, and directional radio antennas with the 2.4 GHz frequency band are used to maintain the connections to the other Kiezboxes.
 
 ### Heltec Wireless Stick Lite V.3
-The Heltec microcontroller takes over the monitoring and management for switching to crisis mode.  The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found here.
+The Heltec microcontroller takes over the monitoring and management for switching to crisis mode.  The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found. 
 [here](https://github.com/technologiestiftung/kiezbox)
 
 ## Assembly components
