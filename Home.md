@@ -13,4 +13,4 @@ The documentation is split into the following chapters:
 
 - [[Hardware documentaion|Hardware documentaion]]
 
-We are working hard to add some hardware docs soon... 🏗️
+More documentation always in progress... 🏗️
