@@ -1,29 +1,29 @@
-# KiezboxCore Hardware description
+# Kiezbox Core
+The Kiezbox core is the centrepiece of the Kiezbox project. It comprises several hardware components, above all a **Banana Pi network router** and a micro controller, that interact with each other to provide a public WIFI network for citizens in the event of a power outage and to enable communication with critical infrastructure operators in the city. We use two mesh networks, in the event of a crisis we mainly use a wireless local network, for monitoring we use a low-power wireless network protocol.
 
-Different sensors for monitoring and data acquisition are connected to the Heltec Wireless Stick Lite V.3 to monitor the Kiezbox Core on the one hand and to collect useful data on the other.As the Kiezbox Core is located outdoors, it is important to monitor the temperature and relative humidity inside the Kiezbox Core. This is realized with the AM3202 / DHT22 sensor. The outdoor temperature is also monitored with the DS18B20. As the Kiezbox Core is intended to work autonomously, it is also important to know the battery status. For this purpose, the Victron MPPT 75/15 is used to monitor the power of the solar module, the battery status, etc., and read out via the serial interface. We use two mesh networks, in the event of a crisis we mainly use a wireless local network, for monitoring we use a low-power wireless network protocol.
+***Various sensors*** are connected to the Heltec Wireless Stick Lite V3 for monitoring and data collection. Since the Kiezbox Core is located outdoors, internal temperature and relative humidity are monitored using an AM2302 / DHT22 sensor. External temperature is measured with a DS18B20 sensor. 
 
-The KiezboxCore contains among others:
+As the Kiezbox Core is designed to operate autonomously, **monitoring the battery status is essential**. The Victron MPPT 75/15 charge controller is used to track solar power input, battery voltage, and other key parameters via a serial interface.
 
-- A victron smartsolar mppt 75/15
-- One LifeP04 12V, 100Ah battery
-- A 130 W monocrystalline solar module
-- A Banana Pi BPI-R3 router
-- A Heltec Wireless Stick Lite V.3
-- Board with socket for the microcontroller and as interfaces with sensors (DHT22, DS18B20, RTC DS3231, Victron)
-- Monocrystalline solar panel 130 W
-- Plate stand for antennas + plates for weighting
-- Solar mounting
-- Pole mount
-- Electrical cabinet
+Components of the Kiezbox Core:
+- Victron SmartSolar MPPT 75/15
+- 12V 100Ah LiFePO4 battery
+- 130W monocrystalline solar panel
+- Banana Pi BPI-R3 router
+- Heltec Wireless Stick Lite V3
+- Custom board with sockets for microcontroller and sensor interfaces (DHT22, DS18B20, RTC DS3231, Victron)
+- Solar panel mounting and pole mount
+- Plate stand with antenna mounting and weighting
+- Outdoor electrical cabinet
 
-## Wiring
+
+## Wiring of Kiezbox Core
 Here you can see the connections of the individual components to the microcontroller. 
 ![image](https://github.com/user-attachments/assets/3c50ad48-6b3a-4e50-9832-76be75e3e046)
 
-## Electronic Components Circuit
-
+## Electronic Components of Kiezbox Core
 ### Level shifter
-This level shifter is necessary to reduce the data read from the Victron charge controller, which is sent at 5V, to 3.3V so that the microcontroller can read it without damage.
+This level shifter is necessary to reduce the data read from the Victron charge controller, which is sent at 5V, to 3.3V so that the microcontroller can read it without damage. Supports 6V–24V panels, charges 3.7V LiPo batteries via solar or USB. Features MPPT, 5V/1A output, and safety protections.
 
 ### AM2302 / DHT22
 The AM2302 is used here to monitor the temperature and humidity in the Kiezbox Core.
@@ -71,7 +71,7 @@ The Heltec microcontroller takes over the monitoring and management for switchin
 ### Battery
 The 100 Ah LiFePO4 battery is used to bridge the time when there is no sunshine, and the large battery is also used to ensure that the Kiezbox is operational for four days at a time in the event of a crisis, regardless of the weather at the time.
 
-## Assembly components
+## Assembly Components
 
 ### Electrical cabinet
 To ensure that the components are safely protected from the environment, they are used in a control cabinet measuring 500x700x245 mm.
@@ -82,7 +82,7 @@ This still needs to be prepared, it requires holes for the coaxial pigtail RG-17
 In addition, two further holes are required, one for the sensor DS18B20 and one for the solar cable.
 ![image](https://github.com/user-attachments/assets/66baa14c-9d33-41d6-ba4a-2337fcdf1e96)
 
-### Installation Mounting
+## Installation & Mounting
 To ensure that the Kiezbox Core can be set up without major changes to the surroundings, it was decided to use a pole mount that is weighted down with concrete slabs, here we use DUR-line Herkules 4-Plattenständer Feuerverzinkt. This means that the Kiezbox can be set up anywhere that is flat without any problems, drilling or similar.
 
 The Spelsberg GEOS MSS-50 mast clamp set is used to fasten the switch cabinet to the mast, and a roof protection mat is used to protect the roof, which is placed under the switch panel support, we use DUR-line DM XL - 105x105cm - Dachschutzmatte.
@@ -90,12 +90,11 @@ The Spelsberg GEOS MSS-50 mast clamp set is used to fasten the switch cabinet to
 If you want to install several antennas, you can use a mast extension, here A.S.Sat 38250 hot-dip galvanised steel mast extension (50 cm, 38 mm) is used
 
 
-# Kiezbox Sensormodul Hardware description
+# Kiezbox Sensormodul
 
-During the presentation of the Kiezbox Core, visitors were asked which data is important to them personally. It turned out that health dates came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
+During multiple presentations of the Kiezbox project in Berlin, visitors were asked which data is important to them personally to increase their liveability. It turned out that health dates came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
 
-The Kiezbox Sensormodul contains:
-
+Components of the Kiezbox Sensormodul:
 - A Solar Power Management Modul für 6V~24V Solar Panel
 - One LiPo 10000 mAh battery
 - A 10 W, 12 V monocrystalline solar module
@@ -105,7 +104,7 @@ The Kiezbox Sensormodul contains:
 - Sensor module holder
 
 
-## Wiring
+## Wiring of the Kiezbox Sensormodul
 Here you can see the connections of the individual components to the microcontroller. 
 ![image](https://github.com/user-attachments/assets/c4fb3f92-c9d7-44ab-97a9-04c314ca762b)
 
@@ -117,7 +116,7 @@ This solar power management module is designed for 6V~24V solar modules. It can 
 On the backside is a switch, where u have to choose what Solarpanel u are using.
 
 ### BME680
-The Bosch BME680 can measure humidity, air pressure, temperature, and air quality. It has a digital I2C/TWI and SPI interface. We use I2C.
+The Bosch BME680 measures humidity, air pressure, temperature, and air quality. It has a digital I2C/TWI and SPI interface. We use I2C.
 
 The following Arduino libraries are required:
 - Adafruit BME680 Library
@@ -129,28 +128,25 @@ The following Arduino libraries are required:
 - lewapek - Nova Fitness Sds dust sensors library
 
 ### RTC DS3231
-see above Kiezbox Core
+see introduction
 
-### Mems microphone (Not yet realised)
-MEMS stands for Micro Electro Mechanical System. These are mechanical systems with components whose dimensions are as small as 1 micrometer.  The basic construction of a MEMS microphone on a circuit board consists of a pressure sensor that acts as an electrostatic transducer.
-
-We want to use this microphone to measure environmental noise.
+### Mems microphone (Planned)
+Used for environmental noise detection. MEMS (Micro Electro Mechanical Systems) microphones contain a tiny pressure sensor that converts acoustic signals into electrical signals. We want to use this microphone to measure environmental noise (not realised yet).
 
 ### Heltec Wireless Stick Lite V.3
-see above Kiezbox Core
+see introduction
 
 ## Assembly components
 ### Electrical cabinet 
 All the components are housed in a small, water-protected cable junction box, which is used here: 
-OBO Bettermann BETTERMANN T 160 cable junction box, IP66, 190 x 150 x 77 mm, light grey.
-Hensel DK MB 1 mast mounting DK MB 1 is mounted on this for attachment to masts.
+OBO Bettermann BETTERMANN T 160 cable junction box, IP66, 190 x 150 x 77 mm, light grey. Hensel DK MB 1 mast is mounted on this for attachment to masts.
 
-### Solarpanel
+### Solar Panel
 We use a monocrystalline 12 V solar panel with 10 W to supply power, charge the battery and the sensor module.
 
 To mount the solar panel, a wall-mast mounting set for 5-10 W modules is used here. For larger pole circumferences, a universal vertical pole mount for surveillance cameras, 3-loop stainless steel corner mount is also used.
 
-## Prototype sensor module
+## Current Prototype
 First pictures of the sensor module
 The sensor module consists of three levels.
 The sensors are on the lowest level for the simple reason that the holes from the housing are at the bottom.
@@ -162,3 +158,5 @@ The battery is located on the second floor.
 And on the first floor is the microcontroller.
 ![image](https://github.com/user-attachments/assets/d0a875d9-f404-460b-a7cc-b0ce37bffb52)
 
+
+With its modular design and resilient architecture, the Kiezbox system is built to ensure reliable communication and data access during crises.
