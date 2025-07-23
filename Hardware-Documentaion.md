@@ -110,6 +110,9 @@ Here you can see the connections of the individual components to the microcontro
 
 ## Electronic Components Circuit
 
+### Heltec Wireless Stick Lite V.3
+see Kiezbox Core
+
 ### Solar Power Management Modul 
 This solar power management module is designed for 6V~24V solar modules. It can charge a 3.7V Li battery via the solar panel or USB port and provides a regulated output of 5V/1A. The module has an MPPT (Maximum Power Point Tracking) function and multiple protection circuits so that it can operate with high efficiency, stability, and safety. It is suitable for solar-powered, low-power IoT, and other environmental protection projects.
 
@@ -128,13 +131,10 @@ The following Arduino libraries are required:
 - lewapek - Nova Fitness Sds dust sensors library
 
 ### RTC DS3231
-see introduction
+see Kiezbox Core
 
 ### Mems microphone (Planned)
 Used for environmental noise detection. MEMS (Micro Electro Mechanical Systems) microphones contain a tiny pressure sensor that converts acoustic signals into electrical signals. We want to use this microphone to measure environmental noise (not realised yet).
-
-### Heltec Wireless Stick Lite V.3
-see introduction
 
 ## Assembly components
 ### Electrical cabinet 
