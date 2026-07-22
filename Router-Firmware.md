@@ -9,7 +9,7 @@
 
 ### 1. Download the imagebuilder
 
-1. Download 'openwrt-imagebuilder-XXXXXXXXXXXXX-mediatek-filogic.Linux-x86_64.tar.xz' from [kiezbox.ds-apps.tsb-berlin.de](https://kiezbox.ds-apps.tsb-berlin.de/releases/23.05.3/targets/mediatek/filogic/)
+1. Download 'openwrt-imagebuilder-XXXXXXXXXXXXX-mediatek-filogic.Linux-x86_64.tar.xz' from [the firmware archive](https://kiezbox.ts.berlin/releases/23.05/targets/mediatek/filogic/)
 2. unpack the imagebuilder
 
 ```
