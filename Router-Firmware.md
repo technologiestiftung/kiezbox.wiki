@@ -27,34 +27,42 @@ $ tar -J -x -f openwrt-imagebuilder-XXXXXXXXXXXXX-mediatek-filogic.Linux-x86_64.
 
 Follow the WSL Guide in the [OpenWrt Wiki](https://openwrt.org/docs/guide-developer/toolchain/wsl)
 
+> [!CAUTION]
+> OpenWRT imagebuilder [on WSL is not officially supported](https://openwrt.org/docs/guide-user/additional-software/imagebuilder#wsl)
+
 ### 2. Create the config
 
 > [!CAUTION]
 > Kiezbox project files should be kept private, as they may contain secrets/keys
 
-#### 2.A Create the config for your kiezbox project
+#### 2.1 Create the config for your kiezbox project
 
-Use and/or copy the template config from the main repository
-
-```
-$ cp -r files_template files
-```
-
-#### 2.B Clone an existing config 
-
-> [!WARNING]
-> This just serves as an example as this repo is private
+Copy the template config from [the template repository](https://github.com/technologiestiftung/kiezbox-openwrt-files-template)
 
 ```
-$ git clone https://github.com/technologiestiftung/kiezbox-openwrt-files.git files
+$ git clone https://github.com/technologiestiftung/kiezbox-openwrt-files-template.git files
 ```
+
+#### 2.2 Adapt the configuration
+
+These are the most important files to adapt:
+```
+overlay/etc/config/kbproj
+overlay/etc/config/kboxes
+overlay/etc/config/kbdist
+overlay/etc/dropbear/authorized_keys
+overlay/etc/lighttpd
+overlay/root/.env
+```
+
+> TODO: some of these files should be moved or consolidated. (e.g. root/.env)
 
 ### 3. Build the image
 
 ```
 $ cd openwrt-imagebuilder-XXXXXXXXXXXXX-mediatek-filogic.Linux-x86_64
 
-$ make image PROFILE="bananapi_bpi-r3" PACKAGES="wpad-mbedtls -wpad-basic-mbedtls kb-base-conf kb-extra-debug kb-extra-app-deps kb-keyring-dev" FILES="../files" ROOTFS_PARTSIZE="30000"
+$ make image PROFILE="bananapi_bpi-r3" PACKAGES="wpad-openssl -wpad-basic-mbedtls kb-base-conf kb-extra-debug kb-keyring-dev kb-extra-phone kb-extra-storage kb-gateway-service kb-extra-app" FILES="../files" ROOTFS_PARTSIZE="30000"
 ```
 
 ### 4. Flash image to the device
@@ -78,13 +86,14 @@ $ gunzip -c openwrt-XXXXXXXXXXXXXX-mediatek-filogic-bananapi_bpi-r3-sdcard.img.g
 ### 5 Accessing the device
 
 - insert SDcard
+- make sure the [boot devices selection jumpers](https://docs.banana-pi.org/en/BPI-R3/BananaPi_BPI-R3#_jumper_setting) are corretly set to boot from SDCard
 - power on
 
 #### 5.1 Install/Switch from SDCARD to NAND Storage (optional)
 
 > TODO: Add instructions
 
-#### 5.1 Join the device management Network
+#### 5.2 Join the device management Network
 
 - join WiFi named something like 'kb-a-fd-XX_mgmt'
     - where XX is randomly auto-assigned
@@ -93,6 +102,8 @@ $ gunzip -c openwrt-XXXXXXXXXXXXXX-mediatek-filogic-bananapi_bpi-r3-sdcard.img.g
 - ssh onto the device
     - `ssh root@10.254.253.XX`, where XX is the value from above converted from hex to decimal
     - password is in you config file from step 2.
+
+The device can also be accessed locally over the lan/wan interface.
 
 ### 6. Determine device ID
 
@@ -111,6 +122,9 @@ cat /sys/class/net/eth0/address | tr -d :
 
 - repeat step 3
 - the image should now include the configuration for the new device
+
+> [!NOTE]
+> This seems unnecessary, but is currently sadly necessary, as the MAC address of the bananpi r3 is generated on first boot by the bootloader and can thus can also be used as identifier after first boot. The bananapi r3 also does not seem to have a accessible serial number.
 
 ### 9. flash firmware update
 
