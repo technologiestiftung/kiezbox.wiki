@@ -9,7 +9,7 @@ The Kiezbox core is the centrepiece of the Kiezbox project. It comprises several
 As the Kiezbox Core is designed to operate autonomously, **monitoring the battery status is essential**. The Victron MPPT 75/15 charge controller is used to track solar power input, battery voltage, and other key parameters via a serial interface.
 
 Components of the Kiezbox Core:
-![image](https://github.com/user-attachments/assets/b8a53a20-930f-45a4-a365-fa86fb710a5c)
+![image](https://github.com/user-attachments/assets/a46d18c1-2a4f-418d-875a-e50ea386d53e)
 
 - Victron SmartSolar MPPT 75/15
 - 12V 100Ah LiFePO4 battery
