@@ -31,7 +31,7 @@ Here you can see the connections of the individual components to the microcontro
 
 ### Level shifter
 
-This level shifter is necessary to reduce the data read from the Victron charge controller, which is sent at 5V, to 3.3V so that the microcontroller can read it without damage. Supports 6V–24V panels, charges 3.7V LiPo batteries via solar or USB. Features MPPT, 5V/1A output, and safety protections.
+This level shifter is necessary to reduce the data read from the Victron charge controller, which is sent at 5V, to 3.3V so that the microcontroller can read it without damage. Supports 6V–24V panels, charges 3.7V LiPo batteries via solar or USB. Features MPPT, 5V/1A output, and safety protections. We need it to read the data from the Victron charge controller.
 
 ### AM2302 / DHT22
 
@@ -51,7 +51,7 @@ The following Arduino libraries are required:
 - OneWire
 - DallasTemperature
 
-### RTC DS3231
+### DS3231
 
 The real-time clock is useful to provide the local data with a time. It is cheap and you can use it with a battery so that even if the ESP32 has lost power, the time is not lost.
 
@@ -66,6 +66,11 @@ The following Arduino libraries are required:
 
 The Victron charge controller is responsible for ensuring that the solar panel's power matches the battery. In addition, various parameters such as battery voltage, consumption of the connected loads, etc. are transmitted via the serial interface
 
+#### Victron MPPT 75/15
+
+This is where the data cable is connected to read the data from the Victron charge controller.
+
+
 The following Arduino libraries are required:
 
 - HardwareSerial
@@ -74,9 +79,25 @@ The following Arduino libraries are required:
 
 Since the BananaPi is only in operation in the event of a crisis, it can be switched on and off by the Heltec with GPIOs, and a CMOS NAND SR latch is also installed, which remembers the switching state.
 
+#### CMOS-Vierfach-NAND -R/S-Latch
+
+The latch stores the state of the GPIO. This means the Banana Pi can remain powered on even if the microcontroller is restarted or updated.
+
+#### BC546/IRFU9024
+
+Using the BC546 transistor and the IRFU9024 MOSFET, the Banana Pi can be switched on and off via the GPIOs
+
 ### Banana Pi Router 3, 4x 2GHz, 2GB, 5x 1 Gbit
 
 The Banana Pi is used as the WLAN router and the open source programme OpenWrt is installed as the software; the instructions can be found at [here](https://github.com/technologiestiftung/kiezbox).
+
+#### 12 V DC INPUT
+
+The power supply for the Banana Pi is connected here to the screw terminals. The Banana Pi requires 12 V DC and may draw up to 2 A, depending on the load.
+
+#### Versorgung Banana Pi
+This is where the Banana Pi is connected.
+ 
 
 ### Wlan Antennas
 
@@ -85,6 +106,14 @@ An antenna with the 5 GHz frequency band is used for dialling into the Kiezbox. 
 ### Heltec Wireless Stick Lite V.3
 
 The Heltec microcontroller takes over the monitoring and management for switching to crisis mode. The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found [here](https://github.com/technologiestiftung/kiezbox).
+
+#### DC 5V INPUT
+
+This is where the 5V power supply for the microcontroller is connected. 5V DC and 1A.
+
+#### SW1A SW_DPST_x2
+
+This is the switch that can turn the 5V supply to the microcontroller on and off. It allows you to switch the entire Kiezboxcore on and off.
 
 ### Battery
 
