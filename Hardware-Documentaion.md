@@ -24,7 +24,7 @@ Components of the Kiezbox Core:
 
 ## Wiring of Kiezbox Core
 
-Here you can see the connections of the individual components to the microcontroller. ![Kiezbox Core V 1.0.pdf](https://github.com/user-attachments/files/30899695/Kiezbox.Core.V.1.0.pdf)
+Here you can see the connections of the individual components to the microcontroller. ![image](https://github.com/user-attachments/files/30899695/Kiezbox.Core.V.1.0.pdf)
 
 ## Electronic Components of Kiezbox Core
 
