@@ -4,9 +4,7 @@
 
 The Kiezbox core is the centrepiece of the Kiezbox project. It comprises several hardware components, above all a **Banana Pi network router** and a micro controller, that interact with each other to provide a public WIFI network for citizens in the event of a power outage and to enable communication with critical infrastructure operators in the city. We use two mesh networks, in the event of a crisis we mainly use a wireless local network, for monitoring we use a low-power wireless network protocol.
 
-**_Various sensors_** are connected t
-
-o the Heltec Wireless Stick Lite V3 for monitoring and data collection. Since the Kiezbox Core is located outdoors, internal temperature and relative humidity are monitored using an AM2302 / DHT22 sensor. External temperature is measured with a DS18B20 sensor.
+**_Various sensors_** are connected to the Heltec Wireless Stick Lite V3 for monitoring and data collection. Since the Kiezbox Core is located outdoors, internal temperature and relative humidity are monitored using an AM2302 / DHT22 sensor. External temperature is measured with a DS18B20 sensor.
 
 As the Kiezbox Core is designed to operate autonomously, **monitoring the battery status is essential**. The Victron MPPT 75/15 charge controller is used to track solar power input, battery voltage, and other key parameters via a serial interface.
 
