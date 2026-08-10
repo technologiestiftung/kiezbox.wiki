@@ -114,6 +114,10 @@ This is where the 5V power supply for the microcontroller is connected. 5V DC an
 
 This is the switch that can turn the 5V supply to the microcontroller on and off. It allows you to switch the entire Kiezboxcore on and off.
 
+#### 1N4148
+
+A diode that prevents current from flowing in the opposite direction.
+
 ### Battery
 
 The 100 Ah LiFePO4 battery is used to bridge the time when there is no sunshine, and the large battery is also used to ensure that the Kiezbox is operational for four days at a time in the event of a crisis, regardless of the weather at the time.
