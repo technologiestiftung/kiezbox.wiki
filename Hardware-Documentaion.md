@@ -1,15 +1,28 @@
+# Introduction
+
+The Kiezbox hardware is designed around a few core principles that make it easy to build, maintain, and keep running:
+
+- **Repairability first** — using a THT (through the hole) components to increase repairability.
+- **Modular setup** — components are arranged in a module-like layout.
+- **Commodity parts** — mostly commodity and off-the-shelf components.
+- **Energy autonomy** — can last for at least 4 hours without a power supply.
+
+> [!NOTE]
+> The hardware documentation is split into two modules: the **Kiezbox Core**, which provides the emergency WiFi network and crisis communication, and the **Kiezbox Sensormodul**, which measures environmental data such as temperature, particulate matter, and noise. The Sensormodul is not maintained anymore and highly outdated.
+
+--- 
 # Kiezbox Core
 
-![image.png](uploads/07928ed3ff29e4a536c778a6f19a0b74/image.png){width=337 height=194}
+<img src="uploads/Kiezbox_Core.png" alt="Kiezbox Core" style="max-width: 100%; height: auto;" />
 
-The Kiezbox core is the centrepiece of the Kiezbox project. It comprises several hardware components, above all a **Banana Pi network router** and a micro controller, that interact with each other to provide a public WIFI network for citizens in the event of a power outage and to enable communication with critical infrastructure operators in the city. We use two mesh networks, in the event of a crisis we mainly use a wireless local network, for monitoring we use a low-power wireless network protocol.
+The Kiezbox Core is the centrepiece of the Kiezbox project. It comprises several hardware components, above all a **Banana Pi network router** and a micro controller, that interact with each other to provide a public WIFI network for citizens in the event of a power outage and to enable communication with critical infrastructure operators in the city. We use two mesh networks, in the event of a crisis we mainly use a wireless local network, for monitoring we use a low-power wireless network protocol.
 
 **_Various sensors_** are connected to the Heltec Wireless Stick Lite V3 for monitoring and data collection. Since the Kiezbox Core is located outdoors, internal temperature and relative humidity are monitored using an AM2302 / DHT22 sensor. External temperature is measured with a DS18B20 sensor.
 
 As the Kiezbox Core is designed to operate autonomously, **monitoring the battery status is essential**. The Victron MPPT 75/15 charge controller is used to track solar power input, battery voltage, and other key parameters via a serial interface.
 
 Components of the Kiezbox Core:
-![image](https://github.com/user-attachments/assets/a46d18c1-2a4f-418d-875a-e50ea386d53e)
+<img src="uploads/Kiezbox_Core_Components.png" alt="Kiezbox Core components" style="max-width: 100%; height: auto;" />
 
 - Victron SmartSolar MPPT 75/15
 - 12V 100Ah LiFePO4 battery
@@ -21,13 +34,35 @@ Components of the Kiezbox Core:
 - Plate stand with antenna mounting and weighting
 - Outdoor electrical cabinet
 
-## Wiring of Kiezbox Core
+## Custom PCB (Kiezbox Core)
 
-Here you can see the connections of the individual components to the microcontroller. ![image](https://github.com/user-attachments/assets/4ec662f9-efb7-4416-a922-a79be8de4c6b)
+Two hardware revisions of the custom Kiezbox Core board — with sockets for the microcontroller and sensor interfaces (DHT22, DS18B20, RTC DS3231, Victron) — have been built and tested so far. The board and schematic design files are open source and can be found in the kiezbox-hardware repository.
+
+### v1.0
+- Features a 100Ah 12V LiFePO4 battery
+- no satellite connection
+- Design files (KiCad): [kiezbox-core/version_1.0](https://github.com/technologiestiftung/kiezbox-hardware/tree/main/kiezbox-core/version_1.0)
+
+<img src="uploads/Kiezbox_PCB_1.0.jpg" alt="Kiezbox Core PCB version 1.0" style="max-width: 100%; height: auto;" />
+
+### v1.1
+- Features a 200Ah 24V LiFePO4 battery
+- has satellite connection in order to run a Starlink Mini antenna
+Design files (KiCad): [kiezbox-core/version_1.1](https://github.com/technologiestiftung/kiezbox-hardware/tree/main/kiezbox-core/version_1.1)
+
+<img src="uploads/Kiezbox_PCB_1.1.jpg" alt="Kiezbox Core PCB version 1.1" style="max-width: 100%; height: auto;" />
 
 
 ## Electronic Components of Kiezbox Core
 
+### Heltec Wireless Stick Lite V.3
+
+The Heltec microcontroller takes over the monitoring and management for switching to crisis mode. The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found [here](https://github.com/technologiestiftung/kiezbox).
+
+### Banana Pi Router 3, 4x 2GHz, 2GB, 5x 1 Gbit
+
+The Banana Pi is used as the WLAN router and the open source programme OpenWrt is installed as the software; the instructions can be found at [here](https://github.com/technologiestiftung/kiezbox).
+ 
 ### Level shifter
 
 This level shifter is necessary to reduce the data read from the Victron charge controller, which is sent at 5V, to 3.3V so that the microcontroller can read it without damage. Supports 6V–24V panels, charges 3.7V LiPo batteries via solar or USB. Features MPPT, 5V/1A output, and safety protections. We need it to read the data from the Victron charge controller.
@@ -43,7 +78,7 @@ The following Arduino libraries are required:
 
 ### DS18B20
 
-The DS19820 has the task of measuring the outside temperature
+The DS18B20 has the task of measuring the outside temperature.
 
 The following Arduino libraries are required:
 
@@ -69,7 +104,6 @@ The Victron charge controller is responsible for ensuring that the solar panel's
 
 This is where the data cable is connected to read the data from the Victron charge controller.
 
-
 The following Arduino libraries are required:
 
 - HardwareSerial
@@ -86,25 +120,17 @@ The latch stores the state of the GPIO. This means the Banana Pi can remain powe
 
 Using the BC546 transistor and the IRFU9024 MOSFET, the Banana Pi can be switched on and off via the GPIOs
 
-### Banana Pi Router 3, 4x 2GHz, 2GB, 5x 1 Gbit
-
-The Banana Pi is used as the WLAN router and the open source programme OpenWrt is installed as the software; the instructions can be found at [here](https://github.com/technologiestiftung/kiezbox).
-
 #### 12 V DC INPUT
 
 The power supply for the Banana Pi is connected here to the screw terminals. The Banana Pi requires 12 V DC and may draw up to 2 A, depending on the load.
 
-#### Versorgung Banana Pi
+#### Power Supply Banana Pi
+
 This is where the Banana Pi is connected.
- 
 
 ### Wlan Antennas
 
 An antenna with the 5 GHz frequency band is used for dialling into the Kiezbox. This antenna is aligned so that people down on the street can log in, for example, and directional radio antennas with the 2.4 GHz frequency band are used to maintain the connections to the other Kiezboxes.
-
-### Heltec Wireless Stick Lite V.3
-
-The Heltec microcontroller takes over the monitoring and management for switching to crisis mode. The Meshtastic software, which is also open source, is installed on the Heltec. The instructions can be found [here](https://github.com/technologiestiftung/kiezbox).
 
 #### DC 5V INPUT
 
@@ -128,9 +154,9 @@ The 100 Ah LiFePO4 battery is used to bridge the time when there is no sunshine,
 
 To ensure that the components are safely protected from the environment, they are used in a control cabinet measuring 500x700x245 mm.
 
-This still needs to be prepared, it requires holes for the coaxial pigtail RG-178, 25cm, U.FL plug to N socket for the different antennas, LoRa and WLAN, as required. ![image](https://github.com/user-attachments/assets/c38f9c67-7fe4-4329-ab5c-e62da04f8fd7)
+This still needs to be prepared, it requires holes for the coaxial pigtail RG-178, 25cm, U.FL plug to N socket for the different antennas, LoRa and WLAN, as required. <img src="uploads/Kiezbox_Core_Cabinet_Antenna_Holes.png" alt="Kiezbox Core cabinet antenna holes" style="max-width: 100%; height: auto;" />
 
-In addition, two further holes are required, one for the sensor DS18B20 and one for the solar cable. ![image](https://github.com/user-attachments/assets/66baa14c-9d33-41d6-ba4a-2337fcdf1e96)
+In addition, two further holes are required, one for the sensor DS18B20 and one for the solar cable. <img src="uploads/Kiezbox_Core_Cabinet_Sensor_Holes.png" alt="Kiezbox Core cabinet sensor holes" style="max-width: 100%; height: auto;" />
 
 ## Installation & Mounting
 
@@ -140,9 +166,11 @@ The Spelsberg GEOS MSS-50 mast clamp set is used to fasten the switch cabinet to
 
 If you want to install several antennas, you can use a mast extension, here A.S.Sat 38250 hot-dip galvanised steel mast extension (50 cm, 38 mm) is used
 
+--- 
+
 # Kiezbox Sensormodul
 
-During multiple presentations of the Kiezbox project in Berlin, visitors were asked which data is important to them personally to increase their liveability. It turned out that health dates came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
+During multiple presentations of the Kiezbox project in Berlin, visitors were asked which data is important to them personally to increase their liveability. It turned out that health data came first. It was therefore decided that particulate matter, noise, and temperature, among other things, should be measured so that the data can provide added value.
 
 Components of the Kiezbox Sensormodul:
 
@@ -156,7 +184,7 @@ Components of the Kiezbox Sensormodul:
 
 ## Wiring of the Kiezbox Sensormodul
 
-Here you can see the connections of the individual components to the microcontroller. ![image](https://github.com/user-attachments/assets/c4fb3f92-c9d7-44ab-97a9-04c314ca762b)
+Here you can see the connections of the individual components to the microcontroller. <img src="uploads/Kiezbox_Sensormodul_Wiring.png" alt="Kiezbox Sensormodul wiring" style="max-width: 100%; height: auto;" />
 
 ## Electronic Components Circuit
 
@@ -168,7 +196,7 @@ see Kiezbox Core
 
 This solar power management module is designed for 6V\~24V solar modules. It can charge a 3.7V Li battery via the solar panel or USB port and provides a regulated output of 5V/1A. The module has an MPPT (Maximum Power Point Tracking) function and multiple protection circuits so that it can operate with high efficiency, stability, and safety. It is suitable for solar-powered, low-power IoT, and other environmental protection projects.
 
-On the backside is a switch, where u have to choose what Solarpanel u are using.
+On the back side is a switch, where you have to choose which solar panel you are using.
 
 ### BME680
 
@@ -208,18 +236,18 @@ To mount the solar panel, a wall-mast mounting set for 5-10 W modules is used he
 
 ## Current Prototype
 
-First pictures of the sensor module The sensor module consists of three levels. The sensors are on the lowest level for the simple reason that the holes from the housing are at the bottom. ![image](https://github.com/user-attachments/assets/642f693b-e403-4575-b638-aaf7b4f8c985)
+First pictures of the sensor module The sensor module consists of three levels. The sensors are on the lowest level for the simple reason that the holes from the housing are at the bottom. <img src="uploads/Kiezbox_Sensormodul_Sensors_Level.png" alt="Kiezbox Sensormodul sensors level" style="max-width: 100%; height: auto;" />
 
-The battery is located on the second floor. ![image](https://github.com/user-attachments/assets/d5ba67bd-052e-4df6-afc8-0a9d3f49d316)
+The battery is located on the second floor. <img src="uploads/Kiezbox_Sensormodul_Battery_Level.png" alt="Kiezbox Sensormodul battery level" style="max-width: 100%; height: auto;" />
 
-And on the first floor is the microcontroller. ![image](https://github.com/user-attachments/assets/d0a875d9-f404-460b-a7cc-b0ce37bffb52)
+And on the first floor is the microcontroller. <img src="uploads/Kiezbox_Sensormodul_Microcontroller_Level.png" alt="Kiezbox Sensormodul microcontroller level" style="max-width: 100%; height: auto;" />
 
 With its modular design and resilient architecture, the Kiezbox system is built to ensure reliable communication and data access during crises.
 
-![WhatsApp Image 2025-12-05 at 10.24.09 \(1\).jpeg](uploads/41847c226b845a7c5ac96453f02b241a/WhatsApp_Image_2025-12-05_at_10.24.09__1_.jpeg){width=450 height=600}
+<img src="uploads/Kiezbox_Sensormodul_Housing.jpeg" alt="Kiezbox Sensormodul housing" style="max-width: 100%; height: auto;" />
 
 Here you can see the finished module with housing
 
-![WhatsApp Image 2025-12-05 at 10.22.19.jpeg](uploads/587375ef97aae8ea15a0618a216b0ebb/WhatsApp_Image_2025-12-05_at_10.22.19.jpeg){width=800 height=600}
+<img src="uploads/Kiezbox_Sensormodul_Dachterrasse.jpeg" alt="Kiezbox Sensormodul on the roof terrace" style="max-width: 100%; height: auto;" />
 
 Here, you can see the sensor module attached to the Kiezbox Core's bracket. However, it should be noted again that the Sensormodule does not have to be directly at the location of the Kiezbox core.
